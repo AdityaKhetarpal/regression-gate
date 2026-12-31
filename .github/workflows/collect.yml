@@ -1,0 +1,37 @@
+name: Collect pull request replies
+
+# Copies the agent's replies from finished Gate runs to the gate-data branch, for the live site. Run by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Space-separated pull:run pairs, such as 2:123456 3:123457"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: baseline  # the Baseline workflow writes to the same branch
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: gate-data }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          mkdir -p pulls
+          for pair in $RUNS; do
+            [[ "$pair" =~ ^[0-9]+:[0-9]+$ ]] || { echo "::error::Not a pull:run pair: $pair"; exit 1; }
+            gh run download "${pair#*:}" -p 'replay-*' -D "$RUNNER_TEMP/$pair"
+            find "$RUNNER_TEMP/$pair" -name 'replies-*.json' -print0 | xargs -0 cat | jq -cs --sort-keys add > "pulls/${pair%:*}.json"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pulls
+          git diff --cached --quiet || { git commit -q -m "Collect replies from pull requests"; git push -q origin HEAD:gate-data; }
