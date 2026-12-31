@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regression Gate: stop a change that makes an AI agent worse</title>
-<meta name="description" content="A GitHub check that replays {{TRAJ}} solved requests on every pull request and blocks the merge if the AI agent's tool calls get more than 2 points worse.">
-<meta property="og:title" content="Regression Gate: stop a change that makes an AI agent worse">
-<meta property="og:description" content="Replays {{TRAJ}} solved requests on every pull request and blocks the merge if the agent gets worse.">
+<title>Regression Gate: stop edits that make an AI assistant worse</title>
+<meta name="description" content="Every time someone edits an AI bank assistant, Regression Gate tests it again. If the assistant got worse, the edit is stopped.">
+<meta property="og:title" content="Regression Gate: stop edits that make an AI assistant worse">
+<meta property="og:description" content="Every edit to the AI assistant is tested. If the assistant got worse, the edit is stopped.">
 <meta name="theme-color" content="#10204d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,75 +16,39 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="dark"><div class="wrap bar">
   <a class="brand" href="#main"><svg viewBox="8 14 48 42" aria-hidden="true"><path d="M11 18h9v36h-9z" fill="#fff"/><path d="M20 22h9v11h-9zM38 22h9v11h-9z" fill="#ff5a45"/><path d="M29 22h9v11h-9zM47 22h8v11h-8z" fill="#fff"/></svg>Regression Gate</a>
-  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#limit-h">The limit</a><a href="#use">Use it</a><a href="{{REPO}}">GitHub</a></nav>
+  <a class="gh" href="{{REPO}}">GitHub</a>
 </div></header>
 <main id="main">
 <div class="dark">
 <div class="wrap hero">
-  <h1><span>Worse agent?</span> <span>No merge.</span></h1>
-  <p>A small edit to an AI agent's instructions can quietly break it. This check replays {{TRAJ}} solved bank requests on every code change, and blocks the change if the agent gets more than 2 points worse.</p>
+  <h1>Bad edits stop here.</h1>
+  <p>An AI assistant at a bank can get worse after one small edit. This gate tests it after every edit. If it got worse, the edit never reaches customers.</p>
 </div>
-<div class="lane" aria-hidden="true"><div class="wrap"><div class="tag" id="tag">{{TAG}}</div><div class="post"></div><div class="arm"></div><div class="sign">Live agent</div></div></div>
+<div class="lane" aria-hidden="true"><div class="wrap"><div class="tag" id="tag">{{TAG}}</div><div class="post"></div><div class="arm"></div><div class="sign">Customers</div></div></div>
 </div>
 
 <section class="pick" aria-labelledby="pick-h"><div class="wrap">
-  <h2 id="pick-h">Five real changes went through the gate. It blocked {{BLOCKED}}. Pick one.</h2>
+  <h2 id="pick-h">Five test edits. Pick one to see what happened.</h2>
   <div class="tabs">{{TABS}}</div>
 </div></section>
 <div aria-live="polite">{{PANELS}}</div>
 
-<section class="s dark" id="how"><div class="wrap">
-  <h2>What happens on every change</h2>
+<section class="s grey"><div class="wrap">
+  <h2>How it works</h2>
   <ol class="steps">
-    <li><h3>Someone opens a change</h3><p>It may edit the agent's instructions, its tools or its model. GitHub starts the check by itself.</p></li>
-    <li><h3>The agent sits the test</h3><p>It gets {{TRAJ}} customer requests with known correct steps. At each of {{POINTS}} points it must choose the next step.</p></li>
-    <li><h3>Code marks it</h3><p>The right tool, with the right details, at the right time. Steps that do not depend on each other can go in any order.</p></li>
-    <li><h3>The gate decides</h3><p>More than 2 points below the best score so far, and the check fails. The report lists every step that broke.</p></li>
+    <li><h3>Test</h3><p>After each edit, the assistant handles {{TRAJ}} practice requests, with {{POINTS}} steps in total. The right steps are already known.</p></li>
+    <li><h3>Compare</h3><p>The gate counts the right steps and compares them with the assistant's best score so far.</p></li>
+    <li><h3>Decide</h3><p>Up to {{ALLOWED}} steps fewer is fine. If it loses more than that, the edit is stopped.</p></li>
   </ol>
 </div></section>
 
-<section class="s"><div class="wrap">
-  <h2 id="limit-h">How strict should it be?</h2>
-  <p class="sub">The best score so far is {{BEST}}. Move the limit to see which of the five changes would get through.</p>
-  <div class="limit"><label for="limit">Largest drop allowed</label><input type="range" id="limit" min="0" max="30" step="1" value="2"><output id="limit-out" for="limit">2 points</output></div>
-  <ul class="out">{{OUT}}</ul>
-</div></section>
-
-<section class="s grey"><div class="wrap">
-  <h2>Hard to fool by accident</h2>
-  <div class="guards">
-    <div><h3>A change cannot mark its own work</h3><p>The test, the marking code and the best score come from the main branch. Only the agent comes from the change being tested.</p></div>
-    <div><h3>A crash is a fail</h3><p>GitHub treats a skipped check as passed. This one always runs, and any step without a reply counts as wrong.</p></div>
-    <div><h3>Small drops cannot add up</h3><p>Each change is compared with the best score ever reached, not with the last one. Lowering that score takes a person and a written reason.</p></div>
-  </div>
-  <figure class="climb">{{CLIMB}}<figcaption>An example: six merges, each 1.5 points worse than the last. Compared with the previous score, every one would pass. Compared with the best score, the gate stops them at the third.</figcaption></figure>
-</div></section>
-
-<section class="s" id="use"><div class="wrap">
-  <h2>Use it on your own agent</h2>
-  <div class="two">
-    <div><p>Write your solved requests as one JSON line each, put your agent's instructions, tools and model in a folder, and add two steps to a GitHub workflow.</p>
-<pre tabindex="0"><code>- uses: AdityaKhetarpal/regression-gate/replay@main
-  with:
-    agent: agent
-    golden: golden/trajectories.jsonl
-
-- uses: AdityaKhetarpal/regression-gate@main
-  with:
-    replies: ${{ runner.temp }}/replay
-    baseline: baseline.json
-    max-drop: "2"</code></pre>
-    <p>Then make the check required in the repository's branch rules. <a href="{{REPO}}#use-it-in-your-repository">Full setup on GitHub</a></p></div>
-    <div><h3>What it does not do</h3><ul class="limits">
-      <li>It tests one step at a time from a correct history. It does not test how the agent recovers from its own mistakes.</li>
-      <li>There are 8 kinds of request with 6 similar examples each, so one habit often moves several points at once.</li>
-      <li>A harmless extra look-up counts as a wrong step here, because it is not in the solved request.</li>
-      <li>The bank, its customers and the requests are made up, and the agent is a small free model.</li>
-    </ul></div>
-  </div>
+<section class="s"><div class="wrap note">
+  <h2>Good to know</h2>
+  <p>The bank and its customers are made up. The assistant is a small, free AI model, so it makes mistakes even before any edit. The gate only checks that an edit does not make it clearly worse.</p>
+  <p>To use the gate on your own AI assistant, follow the <a href="{{REPO}}#use-it-in-your-repository">setup steps on GitHub</a>.</p>
 </div></section>
 </main>
-<footer class="dark"><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code, method and every result on <a href="{{REPO}}">GitHub</a>.</p></div></footer>
+<footer class="dark"><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code and full results on <a href="{{REPO}}">GitHub</a>.</p></div></footer>
 <script src="app.js" defer></script>
 </body>
 </html>
