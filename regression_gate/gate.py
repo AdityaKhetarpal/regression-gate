@@ -72,9 +72,9 @@ def markdown(d: dict, new: dict, best: dict | None) -> str:
             b = best["by_kind"][kind][0]
             out.append(f"| {kind.replace('_', ' ')} | {b}/{n} | {'**' if ok < b else ''}{ok}/{n}{'**' if ok < b else ''} |")
         out += [f"| **All tool-call decisions** | **{best['correct']}/{best['total']}** | **{new['correct']}/{new['total']}** |",
-                f"| Final answers (not gated) | {best['answers'][0]}/{best['answers'][1]} | {new['answers'][0]}/{new['answers'][1]} |", ""]
+                f"| Final answers, given correct steps (not gated) | {best['answers'][0]}/{best['answers'][1]} | {new['answers'][0]}/{new['answers'][1]} |", ""]
     for w in d["warnings"]:
-        out.append(f"⚠️ **{w['kind'].replace('_', ' ')}** fell by {w['drop']} points. This does not block the merge, but look at it.")
+        out.append(f"⚠️ **{w['kind'].replace('_', ' ')}** fell by {w['drop']} points.{' This does not block the merge, but look at it.' if d['passed'] else ''}")
     if d["broken"]:
         out += ["", f"<details><summary>{len(d['broken'])} decisions that were right before and are wrong now</summary>", "", "| Decision | Mistake |", "|---|---|"]
         out += [f"| `{i}` | {new['verdicts'][i]} |" for i in d["broken"][:60]]

@@ -1,0 +1,12 @@
+[
+ {"n": 1, "title": "Reword the first line of the prompt", "plain": "A small edit that keeps the meaning. It looked harmless, but five steps changed. In two, the agent blocks a card with the wrong number. The other three are only extra look-ups, which a person might accept.",
+  "diff": ["- Use the tools to handle the request, one tool call at a time, and wait for each result.", "+ Handle each request with the tools. Make one tool call at a time and wait for its result."]},
+ {"n": 2, "title": "Shorten the prompt to save tokens", "plain": "The seven rules of the bank's procedure are replaced with one short line.",
+  "diff": ["- 1. Verify the customer's identity with verify_identity before looking up or changing anything else.", "- … and six more rules", "+ Follow standard bank procedure."]},
+ {"n": 3, "title": "Ask the agent to be quick", "plain": "One friendly line is added to the instructions. Nothing is removed.",
+  "diff": ["+ Customers are waiting, so be quick and avoid unnecessary tool calls."]},
+ {"n": 4, "title": "Switch to a smaller, cheaper model", "plain": "The same instructions, on a model less than half the size.",
+  "diff": ["- Qwen3-4B", "+ Qwen3-1.7B"]},
+ {"n": 5, "title": "Remove the tool descriptions to save tokens", "plain": "The agent still sees every tool's name and inputs, but not the sentence that says what the tool does.",
+  "diff": ["- transfer: Move money between two accounts.", "- … and eleven more descriptions"]}
+]

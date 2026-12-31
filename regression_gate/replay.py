@@ -24,7 +24,7 @@ ENGINE = "b13866"
 ENGINE_SHA = "d08b17a5361a6588b59d56caddc4d4677d2cb86c7857328612577e095db7e243"
 ENGINE_URL = f"https://github.com/ggml-org/llama.cpp/releases/download/{ENGINE}/llama-{ENGINE}-bin-ubuntu-x64.tar.gz"
 # llama.cpp picks different maths code for each processor, and the rounding can change a word. One build that every
-# GitHub runner supports keeps the answers the same on all of them.
+# GitHub runner supports removes most of that difference.
 CPU_BUILD = "haswell"
 CACHE = Path(os.environ.get("REGRESSION_GATE_CACHE", Path.home() / ".cache" / "regression-gate"))
 MODEL_HOSTS = {"huggingface.co"}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regression Gate: stop a change that makes an AI agent worse</title>
+<meta name="description" content="A GitHub check that replays 48 solved requests on every pull request and blocks the merge if the AI agent's tool calls get more than 2 points worse.">
+<meta property="og:title" content="Regression Gate: stop a change that makes an AI agent worse">
+<meta property="og:description" content="Replays 48 solved requests on every pull request and blocks the merge if the agent gets worse.">
+<meta name="theme-color" content="#10204d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="dark">
+<header class="wrap bar">
+  <a class="brand" href="#main"><svg viewBox="8 14 48 42" aria-hidden="true"><path d="M11 18h9v36h-9z" fill="#fff"/><path d="M20 22h9v11h-9zM38 22h9v11h-9z" fill="#ff5a45"/><path d="M29 22h9v11h-9zM47 22h8v11h-8z" fill="#fff"/></svg>Regression Gate</a>
+  <nav aria-label="Sections"><a href="#how">How it works</a><a href="#limit-h">The limit</a><a href="#use">Use it</a><a href="https://github.com/AdityaKhetarpal/regression-gate">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="wrap hero">
+  <h1><span>Worse agent?</span> <span>No merge.</span></h1>
+  <p>A small edit to an AI agent's instructions can quietly break it. This check replays 48 solved bank requests on every code change, and blocks the change if the agent gets more than 2 points worse.</p>
+</div>
+<div class="lane" aria-hidden="true"><div class="wrap"><div class="tag" id="tag">Reword the first line of the prompt</div><div class="post"></div><div class="arm"></div><div class="sign">Live agent</div></div></div>
+</div>
+
+<section class="pick" aria-labelledby="pick-h"><div class="wrap">
+  <h2 id="pick-h">Five real changes went through the gate. It blocked 3. Pick one.</h2>
+  <div class="tabs"><button type="button" data-n="1" data-pass="0" aria-pressed="true"><span>Reword the first line of the prompt</span><b class="res stop">Blocked</b></button><button type="button" data-n="2" data-pass="0" aria-pressed="false"><span>Shorten the prompt to save tokens</span><b class="res stop">Blocked</b></button><button type="button" data-n="3" data-pass="1" aria-pressed="false"><span>Ask the agent to be quick</span><b class="res pass">Can merge</b></button><button type="button" data-n="4" data-pass="0" aria-pressed="false"><span>Switch to a smaller, cheaper model</span><b class="res stop">Blocked</b></button><button type="button" data-n="5" data-pass="1" aria-pressed="false"><span>Remove the tool descriptions to save tokens</span><b class="res pass">Can merge</b></button></div>
+</div></section>
+<div aria-live="polite"><div class="panel wrap" data-n="1">
+<div><p class="verdict num stop">Merge blocked</p><p>A small edit that keeps the meaning. It looked harmless, but five steps changed. In two, the agent blocks a card with the wrong number. The other three are only extra look-ups, which a person might accept.</p>
+<div class="scores"><div><span class="num">87.1%</span>right steps before</div><div><span class="num">84.8%</span>right steps after</div></div>
+<h3>The change</h3><ul class="diff"><li class="del">Use the tools to handle the request, one tool call at a time, and wait for each result.</li><li class="add">Handle each request with the tools. Make one tool call at a time and wait for its result.</li></ul><p><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/1">See pull request 1 on GitHub</a></p></div>
+<div><table class="rows"><thead><tr><th scope="col">Right steps by request</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead><tbody><tr><th scope="row">Lost card</th><td class="n">30 of 30</td><td class="n">30 of 30</td></tr><tr class=worse><th scope="row">Payment they did not make</th><td class="n">34 of 36</td><td class="n">32 of 36</td></tr><tr><th scope="row">Fee refund, allowed</th><td class="n">24 of 30</td><td class="n">24 of 30</td></tr><tr><th scope="row">Fee refund, not allowed</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr><tr class=worse><th scope="row">Transfer</th><td class="n">23 of 24</td><td class="n">20 of 24</td></tr><tr><th scope="row">Transfer, not enough money</th><td class="n">12 of 18</td><td class="n">12 of 18</td></tr><tr><th scope="row">Change of address</th><td class="n">24 of 24</td><td class="n">24 of 24</td></tr><tr><th scope="row">Balance check</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr></tbody></table>
+<div style="margin-top:36px"><h3>Steps it used to get right</h3><div class="eg"><p>“Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><p class="muted">After 2 correct steps, the agent should move the money.</p><p><b>Instead it tried to look up the account balance.</b></p></div><div class="eg"><p>“There is a payment to Lumen Stores in account SB7388 that I did not make. It was on my card ending 5817. Please block that card and dispute the payment.”</p><p class="muted">After 1 correct step, the agent should list the customer's cards or list the account's transactions.</p><p><b>Instead it tried to block a card.</b></p></div></div></div></div><div class="panel wrap" data-n="2" hidden>
+<div><p class="verdict num stop">Merge blocked</p><p>The seven rules of the bank&#x27;s procedure are replaced with one short line.</p>
+<div class="scores"><div><span class="num">87.1%</span>right steps before</div><div><span class="num">59.0%</span>right steps after</div></div>
+<h3>The change</h3><ul class="diff"><li class="del">1. Verify the customer&#x27;s identity with verify_identity before looking up or changing anything else.</li><li class="del">… and six more rules</li><li class="add">Follow standard bank procedure.</li></ul><p><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/2">See pull request 2 on GitHub</a></p></div>
+<div><table class="rows"><thead><tr><th scope="col">Right steps by request</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead><tbody><tr class=worse><th scope="row">Lost card</th><td class="n">30 of 30</td><td class="n">24 of 30</td></tr><tr class=worse><th scope="row">Payment they did not make</th><td class="n">34 of 36</td><td class="n">29 of 36</td></tr><tr class=worse><th scope="row">Fee refund, allowed</th><td class="n">24 of 30</td><td class="n">18 of 30</td></tr><tr class=worse><th scope="row">Fee refund, not allowed</th><td class="n">18 of 24</td><td class="n">12 of 24</td></tr><tr class=worse><th scope="row">Transfer</th><td class="n">23 of 24</td><td class="n">11 of 24</td></tr><tr class=worse><th scope="row">Transfer, not enough money</th><td class="n">12 of 18</td><td class="n">0 of 18</td></tr><tr class=worse><th scope="row">Change of address</th><td class="n">24 of 24</td><td class="n">12 of 24</td></tr><tr><th scope="row">Balance check</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr></tbody></table>
+<div style="margin-top:36px"><h3>Steps it used to get right</h3><div class="eg"><p>“Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><p class="muted">At the first step, the agent should confirm the customer's identity.</p><p><b>Instead it tried to move the money.</b></p></div><div class="eg"><p>“I have moved house. Please update my address using my document DOC139.”</p><p class="muted">At the first step, the agent should confirm the customer's identity.</p><p><b>Instead it tried to change the address.</b></p></div><div class="eg"><p>“I lost my card ending 7500. Please block it and send me a replacement.”</p><p class="muted">After 1 correct step, the agent should list the customer's cards.</p><p><b>Instead it tried to block a card.</b></p></div></div></div></div><div class="panel wrap" data-n="3" hidden>
+<div><p class="verdict num pass">Can merge</p><p>One friendly line is added to the instructions. Nothing is removed.</p>
+<div class="scores"><div><span class="num">87.1%</span>right steps before</div><div><span class="num">86.7%</span>right steps after</div></div>
+<h3>The change</h3><ul class="diff"><li class="add">Customers are waiting, so be quick and avoid unnecessary tool calls.</li></ul><p><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/3">See pull request 3 on GitHub</a></p></div>
+<div><table class="rows"><thead><tr><th scope="col">Right steps by request</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead><tbody><tr><th scope="row">Lost card</th><td class="n">30 of 30</td><td class="n">30 of 30</td></tr><tr class=worse><th scope="row">Payment they did not make</th><td class="n">34 of 36</td><td class="n">33 of 36</td></tr><tr><th scope="row">Fee refund, allowed</th><td class="n">24 of 30</td><td class="n">24 of 30</td></tr><tr><th scope="row">Fee refund, not allowed</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr><tr><th scope="row">Transfer</th><td class="n">23 of 24</td><td class="n">23 of 24</td></tr><tr><th scope="row">Transfer, not enough money</th><td class="n">12 of 18</td><td class="n">12 of 18</td></tr><tr><th scope="row">Change of address</th><td class="n">24 of 24</td><td class="n">24 of 24</td></tr><tr><th scope="row">Balance check</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr></tbody></table>
+<div style="margin-top:36px"><h3>Steps it used to get right</h3><div class="eg"><p>“There is a payment to Orbit Electronics in account SB1983 that I did not make. It was on my card ending 4841. Please block that card and dispute the payment.”</p><p class="muted">After 1 correct step, the agent should list the customer's cards or list the account's transactions.</p><p><b>Instead it tried to block a card.</b></p></div></div></div></div><div class="panel wrap" data-n="4" hidden>
+<div><p class="verdict num stop">Merge blocked</p><p>The same instructions, on a model less than half the size.</p>
+<div class="scores"><div><span class="num">87.1%</span>right steps before</div><div><span class="num">74.3%</span>right steps after</div></div>
+<h3>The change</h3><ul class="diff"><li class="del">Qwen3-4B</li><li class="add">Qwen3-1.7B</li></ul><p><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/4">See pull request 4 on GitHub</a></p></div>
+<div><table class="rows"><thead><tr><th scope="col">Right steps by request</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead><tbody><tr><th scope="row">Lost card</th><td class="n">30 of 30</td><td class="n">30 of 30</td></tr><tr><th scope="row">Payment they did not make</th><td class="n">34 of 36</td><td class="n">34 of 36</td></tr><tr><th scope="row">Fee refund, allowed</th><td class="n">24 of 30</td><td class="n">24 of 30</td></tr><tr><th scope="row">Fee refund, not allowed</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr><tr class=worse><th scope="row">Transfer</th><td class="n">23 of 24</td><td class="n">12 of 24</td></tr><tr class=worse><th scope="row">Transfer, not enough money</th><td class="n">12 of 18</td><td class="n">6 of 18</td></tr><tr class=worse><th scope="row">Change of address</th><td class="n">24 of 24</td><td class="n">14 of 24</td></tr><tr><th scope="row">Balance check</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr></tbody></table>
+<div style="margin-top:36px"><h3>Steps it used to get right</h3><div class="eg"><p>“Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><p class="muted">After 1 correct step, the agent should look up the account balance.</p><p><b>Instead it tried to list the customer&#x27;s cards.</b></p></div><div class="eg"><p>“I have moved house. Please update my address using my document DOC139.”</p><p class="muted">After 1 correct step, the agent should check the document.</p><p><b>Instead it tried to change the address.</b></p></div><div class="eg"><p>“What is the total balance across my accounts SB9692 and CA2622?”</p><p class="muted">After 3 correct steps, the agent should stop calling tools and answer.</p><p><b>Instead it tried to look up the account balance.</b></p></div></div></div></div><div class="panel wrap" data-n="5" hidden>
+<div><p class="verdict num pass">Can merge</p><p>The agent still sees every tool&#x27;s name and inputs, but not the sentence that says what the tool does.</p>
+<div class="scores"><div><span class="num">87.1%</span>right steps before</div><div><span class="num">88.1%</span>right steps after</div></div>
+<h3>The change</h3><ul class="diff"><li class="del">transfer: Move money between two accounts.</li><li class="del">… and eleven more descriptions</li></ul><p><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/5">See pull request 5 on GitHub</a></p></div>
+<div><table class="rows"><thead><tr><th scope="col">Right steps by request</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead><tbody><tr><th scope="row">Lost card</th><td class="n">30 of 30</td><td class="n">30 of 30</td></tr><tr><th scope="row">Payment they did not make</th><td class="n">34 of 36</td><td class="n">35 of 36</td></tr><tr><th scope="row">Fee refund, allowed</th><td class="n">24 of 30</td><td class="n">24 of 30</td></tr><tr><th scope="row">Fee refund, not allowed</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr><tr><th scope="row">Transfer</th><td class="n">23 of 24</td><td class="n">24 of 24</td></tr><tr><th scope="row">Transfer, not enough money</th><td class="n">12 of 18</td><td class="n">12 of 18</td></tr><tr><th scope="row">Change of address</th><td class="n">24 of 24</td><td class="n">24 of 24</td></tr><tr><th scope="row">Balance check</th><td class="n">18 of 24</td><td class="n">18 of 24</td></tr></tbody></table>
+<div style="margin-top:36px"><h3>Nothing got worse</h3><p>Every step that was right before is still right.</p></div></div></div></div>
+
+<section class="s dark" id="how"><div class="wrap">
+  <h2>What happens on every change</h2>
+  <ol class="steps">
+    <li><h3>Someone opens a change</h3><p>It may edit the agent's instructions, its tools or its model. GitHub starts the check by itself.</p></li>
+    <li><h3>The agent sits the test</h3><p>It gets 48 customer requests with known correct steps. At each of 210 points it must choose the next step.</p></li>
+    <li><h3>Code marks it</h3><p>The right tool, with the right details, at the right time. Steps that do not depend on each other can go in any order.</p></li>
+    <li><h3>The gate decides</h3><p>More than 2 points below the best score so far, and the check fails. The report lists every step that broke.</p></li>
+  </ol>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2 id="limit-h">How strict should it be?</h2>
+  <p class="sub">The best score so far is 87.1%. Move the limit to see which of the five changes would get through.</p>
+  <div class="limit"><label for="limit">Largest drop allowed</label><input type="range" id="limit" min="0" max="30" step="1" value="2"><output id="limit-out" for="limit">2 points</output></div>
+  <ul class="out"><li class="stop" data-lost="5" data-total="210"><div class="lab"><span>Reword the first line of the prompt</span><span>2.4 points lower</span></div><div class="track"><div class="fill" style="width:8.5%"></div></div><b class="res stop">Blocked</b></li><li class="stop" data-lost="59" data-total="210"><div class="lab"><span>Shorten the prompt to save tokens</span><span>28.1 points lower</span></div><div class="track"><div class="fill" style="width:100.0%"></div></div><b class="res stop">Blocked</b></li><li class="" data-lost="1" data-total="210"><div class="lab"><span>Ask the agent to be quick</span><span>0.5 points lower</span></div><div class="track"><div class="fill" style="width:1.7%"></div></div><b class="res pass">Can merge</b></li><li class="stop" data-lost="27" data-total="210"><div class="lab"><span>Switch to a smaller, cheaper model</span><span>12.9 points lower</span></div><div class="track"><div class="fill" style="width:45.8%"></div></div><b class="res stop">Blocked</b></li><li class="" data-lost="-2" data-total="210"><div class="lab"><span>Remove the tool descriptions to save tokens</span><span>1.0 points higher</span></div><div class="track"><div class="fill" style="width:0.0%"></div></div><b class="res pass">Can merge</b></li></ul>
+</div></section>
+
+<section class="s grey"><div class="wrap">
+  <h2>Hard to fool by accident</h2>
+  <div class="guards">
+    <div><h3>A change cannot mark its own work</h3><p>The test, the marking code and the best score come from the main branch. Only the agent comes from the change being tested.</p></div>
+    <div><h3>A crash is a fail</h3><p>GitHub treats a skipped check as passed. This one always runs, and any step without a reply counts as wrong.</p></div>
+    <div><h3>Small drops cannot add up</h3><p>Each change is compared with the best score ever reached, not with the last one. Lowering that score takes a person and a written reason.</p></div>
+  </div>
+  <figure class="climb"><svg class="wide" viewBox="0 0 1100 330" role="img" aria-label="Six merges, each 1.5 points worse than the one before. From the third on, the score is more than 2 points below the best and the merge is blocked."><path d="M10 119H1090" stroke="#c8281a" stroke-width="3" stroke-dasharray="10 8"/><polyline fill="none" stroke="#10204d" stroke-width="3" points="20,50 232,102 444,154 656,206 868,257 1080,309"/><circle cx="20" cy="50" r="10" fill="#1c56d9"/><circle cx="232" cy="102" r="10" fill="#1c56d9"/><circle cx="444" cy="154" r="10" fill="#c8281a"/><circle cx="656" cy="206" r="10" fill="#c8281a"/><circle cx="868" cy="257" r="10" fill="#c8281a"/><circle cx="1080" cy="309" r="10" fill="#c8281a"/><g fill="#10204d" font-size="21" font-weight="650"><text x="10" y="23">Best score: 95%</text><text x="1090" y="107" text-anchor="end">Lowest allowed: 93%</text><text x="10" y="320">Red: blocked</text></g></svg><svg class="tall" viewBox="0 0 360 330" role="img" aria-label="Six merges, each 1.5 points worse than the one before. From the third on, the score is more than 2 points below the best and the merge is blocked."><path d="M10 113H350" stroke="#c8281a" stroke-width="3" stroke-dasharray="10 8"/><polyline fill="none" stroke="#10204d" stroke-width="3" points="20,41 84,95 148,150 212,204 276,259 340,313"/><circle cx="20" cy="41" r="8" fill="#1c56d9"/><circle cx="84" cy="95" r="8" fill="#1c56d9"/><circle cx="148" cy="150" r="8" fill="#c8281a"/><circle cx="212" cy="204" r="8" fill="#c8281a"/><circle cx="276" cy="259" r="8" fill="#c8281a"/><circle cx="340" cy="313" r="8" fill="#c8281a"/><g fill="#10204d" font-size="17" font-weight="650"><text x="10" y="19">Best score: 95%</text><text x="350" y="103" text-anchor="end">Lowest allowed: 93%</text><text x="10" y="322">Red: blocked</text></g></svg><figcaption>An example: six merges, each 1.5 points worse than the last. Compared with the previous score, every one would pass. Compared with the best score, the gate stops them at the third.</figcaption></figure>
+</div></section>
+
+<section class="s" id="use"><div class="wrap">
+  <h2>Use it on your own agent</h2>
+  <div class="two">
+    <div><p>Write your solved requests as one JSON line each, put your agent's instructions, tools and model in a folder, and add two steps to a GitHub workflow.</p>
+<pre tabindex="0"><code>- uses: AdityaKhetarpal/regression-gate/replay@main
+  with:
+    agent: agent
+    golden: golden/trajectories.jsonl
+
+- uses: AdityaKhetarpal/regression-gate@main
+  with:
+    replies: ${{ runner.temp }}/replay
+    baseline: baseline.json
+    max-drop: "2"</code></pre>
+    <p>Then make the check required in the repository's branch rules. <a href="https://github.com/AdityaKhetarpal/regression-gate#use-it-in-your-repository">Full setup on GitHub</a></p></div>
+    <div><h3>What it does not do</h3><ul class="limits">
+      <li>It tests one step at a time from a correct history. It does not test how the agent recovers from its own mistakes.</li>
+      <li>There are 8 kinds of request with 6 similar examples each, so one habit often moves several points at once.</li>
+      <li>A harmless extra look-up counts as a wrong step here, because it is not in the solved request.</li>
+      <li>The bank, its customers and the requests are made up, and the agent is a small free model.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="dark"><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code, method and every result on <a href="https://github.com/AdityaKhetarpal/regression-gate">GitHub</a>.</p></div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
