@@ -1,0 +1,198 @@
+[
+ {
+  "name": "verify_identity",
+  "description": "Check the customer's date of birth against bank records.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    },
+    "date_of_birth": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id",
+    "date_of_birth"
+   ]
+  }
+ },
+ {
+  "name": "get_cards",
+  "description": "List the customer's cards with their status.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id"
+   ]
+  }
+ },
+ {
+  "name": "get_account",
+  "description": "Get the balance of one account.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "account_id"
+   ]
+  }
+ },
+ {
+  "name": "list_transactions",
+  "description": "List recent transactions of one account.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "account_id"
+   ]
+  }
+ },
+ {
+  "name": "check_refund_policy",
+  "description": "Check whether a fee transaction can be refunded under bank policy.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "txn_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "txn_id"
+   ]
+  }
+ },
+ {
+  "name": "check_document",
+  "description": "Check whether an address proof document is valid.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "document_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "document_id"
+   ]
+  }
+ },
+ {
+  "name": "block_card",
+  "description": "Block a card permanently.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "card_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "card_id"
+   ]
+  }
+ },
+ {
+  "name": "issue_replacement",
+  "description": "Order a replacement for a card.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "card_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "card_id"
+   ]
+  }
+ },
+ {
+  "name": "raise_dispute",
+  "description": "Open a dispute for a transaction the customer did not make.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "txn_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "txn_id"
+   ]
+  }
+ },
+ {
+  "name": "refund_fee",
+  "description": "Refund a fee transaction to the account.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "txn_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "txn_id"
+   ]
+  }
+ },
+ {
+  "name": "transfer",
+  "description": "Move money between two accounts.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "from_account": {
+     "type": "string"
+    },
+    "to_account": {
+     "type": "string"
+    },
+    "amount": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "from_account",
+    "to_account",
+    "amount"
+   ]
+  }
+ },
+ {
+  "name": "update_address",
+  "description": "Change the customer's address to the one on a document.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    },
+    "document_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id",
+    "document_id"
+   ]
+  }
+ }
+]

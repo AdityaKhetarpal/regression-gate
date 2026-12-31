@@ -1,0 +1,73 @@
+name: Baseline
+
+# After every merge: score main, save its replies as recordings, and raise the baseline if the score is a new best.
+# To lower the baseline on purpose, run this workflow by hand and give a reason. The reason is kept in history.jsonl.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      accept_lower:
+        description: Why a lower baseline is acceptable
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baseline
+
+jobs:
+  replay:
+    name: Replay ${{ matrix.shard }}/4
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        continue-on-error: true  # the branch does not exist before the first run
+        with: { path: data, ref: gate-data }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - uses: ./replay
+        with:
+          recordings: data/recordings.jsonl
+          shard: ${{ matrix.shard }}/4
+
+  publish:
+    name: Update the baseline
+    needs: replay
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v7
+        with: { pattern: replay-*, path: replies, merge-multiple: true }
+      - name: Fetch the data branch
+        run: |
+          if git ls-remote --exit-code origin gate-data > /dev/null; then
+            git fetch -q origin gate-data && git worktree add -q data FETCH_HEAD
+          else
+            git worktree add -q --detach data && git -C data checkout -q --orphan gate-data && git -C data rm -rfq .
+          fi
+      - name: Score, save, and fail if main itself is below the limit
+        env:
+          REASON: ${{ inputs.accept_lower }}
+        run: |
+          python -m regression_gate check --replies replies --baseline data/baseline.json || true
+          python -m regression_gate promote --baseline data/baseline.json --history data/history.jsonl --accept-lower "$REASON" || low=1
+          cat replies/recordings-*.jsonl | sort > data/recordings.jsonl
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Score ${GITHUB_SHA::7}"
+          git push -q origin HEAD:refs/heads/gate-data
+          exit "${low:-0}"

@@ -1,0 +1,34 @@
+name: Replay golden trajectories
+description: Ask an agent for its next step at every point of the golden trajectories and upload the replies.
+inputs:
+  agent:
+    description: Folder with prompt.md, tools.json and model.json
+    default: agent
+  golden:
+    description: Golden trajectories, one JSON object per line
+    default: golden/trajectories.jsonl
+  recordings:
+    description: Recorded replies to reuse. Take them from a branch that a pull request cannot write to.
+    default: ""
+  shard:
+    description: k/n, to split the work over n jobs
+    default: 0/1
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        AGENT: ${{ inputs.agent }}
+        GOLDEN: ${{ inputs.golden }}
+        RECORDINGS: ${{ inputs.recordings }}
+        SHARD: ${{ inputs.shard }}
+        PYTHONPATH: ${{ github.action_path }}/..
+      run: |
+        python -m regression_gate replay --agent "$AGENT" --golden "$GOLDEN" --recordings "$RECORDINGS" --shard "$SHARD" --out "$RUNNER_TEMP/replay"
+        echo "ARTIFACT=replay-${SHARD%/*}" >> "$GITHUB_ENV"
+    - uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.ARTIFACT }}
+        path: ${{ runner.temp }}/replay/
+        if-no-files-found: error
+        overwrite: true

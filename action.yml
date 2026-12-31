@@ -1,0 +1,54 @@
+name: Regression gate
+description: Fail the check when an agent's tool-call accuracy drops by more than the limit, compared with its best score.
+inputs:
+  golden:
+    description: Golden trajectories, one JSON object per line
+    default: golden/trajectories.jsonl
+  replies:
+    description: Folder with the replies-*.json files from the replay action
+    required: true
+  baseline:
+    description: The best score so far (a score.json written by an earlier run)
+    default: ""
+  max-drop:
+    description: Largest allowed drop, in percentage points
+    default: "2"
+  comment:
+    description: Post the report on the pull request (needs pull-requests write permission)
+    default: "true"
+outputs:
+  score:
+    description: Path of the score.json for this run
+    value: ${{ runner.temp }}/gate/score.json
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        GOLDEN: ${{ inputs.golden }}
+        REPLIES: ${{ inputs.replies }}
+        BASELINE: ${{ inputs.baseline }}
+        MAX_DROP: ${{ inputs.max-drop }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/gate"
+        python -m regression_gate check --golden "$GOLDEN" --replies "$REPLIES" --baseline "$BASELINE" --max-drop "$MAX_DROP" \
+          --score "$RUNNER_TEMP/gate/score.json" --comment "$RUNNER_TEMP/gate/comment.md"
+    - name: Comment on the pull request
+      if: always() && inputs.comment == 'true' && github.event.pull_request.number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        file="$RUNNER_TEMP/gate/comment.md"
+        [ -f "$file" ] || exit 0
+        printf '\n<!-- regression-gate -->\n' >> "$file"
+        old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+          --jq '[.[] | select(.user.type == "Bot" and (.body | contains("<!-- regression-gate -->")))][0].id // empty' || true)
+        if [ -n "$old" ]; then
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@"$file" > /dev/null || echo "::warning::Could not update the comment."
+        else
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$file" > /dev/null || echo "::warning::Could not comment. The report is in the job summary."
+        fi
