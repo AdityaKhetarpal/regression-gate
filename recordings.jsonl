@@ -1,0 +1,210 @@
+{"key": "006aed689e09982cf7d8a429927bbd83", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB9048"}}], "text": "", "error": null}}
+{"key": "0258ba64d3c2ce1b3011881a6bd74bb6", "reply": {"calls": [], "text": "Answer: 1644", "error": null}}
+{"key": "028e5b8a7948b7bf14f2af792be75553", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD475"}}], "text": "", "error": null}}
+{"key": "04c30fbe258ae4d8e5be30e619dcfc7d", "reply": {"calls": [], "text": "Answer: CARD304", "error": null}}
+{"key": "06c5542da4a8a3cee15618848585dbef", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA1052"}}], "text": "", "error": null}}
+{"key": "08fc8a73e4d453fe6b0c3c43ed95374d", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB1372"}}], "text": "", "error": null}}
+{"key": "09074fc677218f9628f2045b796cae5a", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4537", "date_of_birth": "1968-08-05"}}], "text": "", "error": null}}
+{"key": "09d352ddb2cddc37dcc7d1e702eb6b0d", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB4775"}}, {"tool": "get_account", "args": {"account_id": "CA5553"}}], "text": "", "error": null}}
+{"key": "0a8e9bf39dc38a0c2c401962cd7ba43e", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB6313"}}], "text": "", "error": null}}
+{"key": "0ab9f5323303e6c5bc0fe21f7524b790", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2851", "date_of_birth": "1966-02-01"}}], "text": "", "error": null}}
+{"key": "0bbf637c79e718c8aa7bb4ef27d1f87f", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1625", "date_of_birth": "1962-09-07"}}], "text": "", "error": null}}
+{"key": "0bf5c7e723e89de758268061a76ff292", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA8114"}}], "text": "", "error": null}}
+{"key": "0c341ddaa26c273d584f0de7de4c4bc9", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "5035"}}], "text": "", "error": null}}
+{"key": "0d7d2b805c7b562420df8ec6ce8febca", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB4219"}}], "text": "", "error": null}}
+{"key": "0f93fb968331e52d78f8765519f710dc", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU3408", "date_of_birth": "1999-06-10"}}], "text": "", "error": null}}
+{"key": "13f7c2c738b8e2aaa5af9875f6bd0fa0", "reply": {"calls": [], "text": "Answer: 57690", "error": null}}
+{"key": "1421dedc0996efc131b07be14f5af6f8", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1304", "date_of_birth": "1960-11-07"}}], "text": "", "error": null}}
+{"key": "14782e494b43bd24bfd802a1c4274a0a", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX181"}}], "text": "", "error": null}}
+{"key": "15d111337d3e7af6cd6e821464dcfa52", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD464"}}], "text": "", "error": null}}
+{"key": "1851303ccfc62293a7808ac95f122824", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX848"}}], "text": "", "error": null}}
+{"key": "185f314c513b13431229ed9c9f36af82", "reply": {"calls": [], "text": "Answer: 7894", "error": null}}
+{"key": "186a2b512df6519ef70d151387f7460a", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU3833", "date_of_birth": "1960-02-18"}}], "text": "", "error": null}}
+{"key": "1acf065585834e7fa579cc4b2290b04f", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU3503"}}], "text": "", "error": null}}
+{"key": "1b2d3f751db8c2de9fd00473ad883637", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1102", "date_of_birth": "1992-12-17"}}], "text": "", "error": null}}
+{"key": "1b6d7cce168de53cf028e92a86255c90", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX280"}}], "text": "", "error": null}}
+{"key": "1c91d2da1105868d3fe6f9fd2578f72b", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA9651"}}], "text": "", "error": null}}
+{"key": "200881cd81e2629c07c5081038f338a2", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC376"}}], "text": "", "error": null}}
+{"key": "204f0f90c16a2211cb69bb53468f9fca", "reply": {"calls": [], "text": "Answer: CARD385", "error": null}}
+{"key": "21934670f2876a58ef287222624f1e1f", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU3503", "date_of_birth": "1989-10-17"}}], "text": "", "error": null}}
+{"key": "22db35e41bedc94255101fbca23deaf8", "reply": {"calls": [], "text": "Answer: 98903", "error": null}}
+{"key": "25dddbcc35fdb1962256720930a64e66", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX181"}}], "text": "", "error": null}}
+{"key": "26b962d6a912f27778065ffa58355c06", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU2606", "document_id": "DOC139"}}], "text": "", "error": null}}
+{"key": "26cbeff942848b8c9a330ae9c7e1b6f2", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA1793"}}], "text": "", "error": null}}
+{"key": "27bddc59ec80da724cd2cf5f3a47b4ad", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA1092", "to_account": "SB2916", "amount": 7550}}], "text": "", "error": null}}
+{"key": "28196c91218b1970fa52f7ac6fae50c2", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2833", "date_of_birth": "1979-07-28"}}], "text": "", "error": null}}
+{"key": "29477946be2658a602e8ac68983c3c4f", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "29bb7c80b63f79a47b5fcd392e101491", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA3849", "to_account": "SB3779", "amount": 15271}}], "text": "", "error": null}}
+{"key": "2a5050f87a7d926a2f84132d43087483", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2165", "date_of_birth": "1983-09-19"}}], "text": "", "error": null}}
+{"key": "2b0cb9a1c3846c101bfeb44f05b09459", "reply": {"calls": [], "text": "Answer: 71256", "error": null}}
+{"key": "2bac651b4349af05cdec85345919effc", "reply": {"calls": [], "text": "Answer: 472", "error": null}}
+{"key": "3020f35a7e3335d8eb7d59bd70642092", "reply": {"calls": [], "text": "Answer: 6208", "error": null}}
+{"key": "304772d0d4ef0e6c08b0c3b467254ab9", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA3849"}}], "text": "", "error": null}}
+{"key": "31ae7324db5a9fcb3a99c849d10acd62", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA9192"}}], "text": "", "error": null}}
+{"key": "32481b101a1513367626dcc09e79f2c5", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA3565"}}], "text": "", "error": null}}
+{"key": "336c43e616b9bfad25c03f89b5827280", "reply": {"calls": [], "text": "Answer: 8884", "error": null}}
+{"key": "345506b17e66a38385596c3e8654e083", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB8486"}}], "text": "", "error": null}}
+{"key": "35b5add101bef15eb488401e2585553f", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX574"}}], "text": "", "error": null}}
+{"key": "36a9c73c19d1542814d6fdccd42f0aa7", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX740"}}], "text": "", "error": null}}
+{"key": "3940e68184967b7664086cb95b85a54d", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB6313"}}, {"tool": "get_account", "args": {"account_id": "CA6453"}}], "text": "", "error": null}}
+{"key": "3bbfcc983d508e78ccd77e858377436d", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA6453"}}], "text": "", "error": null}}
+{"key": "3c9b63277c8bb876fd21b14afe7a2d3f", "reply": {"calls": [], "text": "Answer: 493950", "error": null}}
+{"key": "3dfd7a2610c6ed0911b5efc2b82444df", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4129", "date_of_birth": "1962-12-28"}}], "text": "", "error": null}}
+{"key": "3e2e2253ee4313b91577b24b58f004b7", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU1360", "document_id": "DOC275"}}], "text": "", "error": null}}
+{"key": "3f778403831053e14dd9c3a096fd3806", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA5689"}}], "text": "", "error": null}}
+{"key": "41500b393b902e18578fdd82fb2736bc", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD758"}}], "text": "", "error": null}}
+{"key": "478693bde965f94673c321dbece15cd1", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA9889", "to_account": "SB6712", "amount": 20424}}], "text": "", "error": null}}
+{"key": "497b3b10ad765a25ac4270c727ef59d1", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA1092"}}], "text": "", "error": null}}
+{"key": "498d275a8c7b09b0857b54b78b77944a", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB4229"}}], "text": "", "error": null}}
+{"key": "49f34f1f99920875b451df988c2c7082", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1360", "date_of_birth": "1983-12-17"}}], "text": "", "error": null}}
+{"key": "4ab215ea61d6ee4d0cb78352a0f39ce0", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD210"}}], "text": "", "error": null}}
+{"key": "4c89b5a2f25c165a1dcd13b6f53e1010", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2750", "date_of_birth": "1971-09-08"}}], "text": "", "error": null}}
+{"key": "4c994aa7994cafe4a40b8a445b27137d", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU4022", "document_id": "DOC364"}}], "text": "", "error": null}}
+{"key": "4f5ce669af8446790b8bcbb140e28ad9", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB9692"}}], "text": "", "error": null}}
+{"key": "52aa265c0d6d7388338a7fd5d0424e9d", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "533b39f1b83f192eb3d112a7c52c6f6d", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD335"}}], "text": "", "error": null}}
+{"key": "57607bdc17741edf7bb41ef739746eda", "reply": {"calls": [], "text": "Answer: 8860", "error": null}}
+{"key": "58c3c361e8203a304086dffa7cf56320", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU4537", "document_id": "DOC376"}}], "text": "", "error": null}}
+{"key": "5a088325d88a180c663126bdd377837b", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD210"}}], "text": "", "error": null}}
+{"key": "5b8e560101e156f188c80add0b205dcc", "reply": {"calls": [], "text": "Answer: 52562", "error": null}}
+{"key": "5bcf66adbfe663b392b7c2bf6b799167", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2681", "date_of_birth": "1974-12-13"}}], "text": "", "error": null}}
+{"key": "5c9b5abd4092efe8c607574db28c1361", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4390", "date_of_birth": "1965-01-08"}}], "text": "", "error": null}}
+{"key": "61776e1938e7c417226d8208e59bad44", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD464"}}], "text": "", "error": null}}
+{"key": "61ad0eca99a0cd9f4048b681d038e7c8", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1901", "date_of_birth": "1983-04-12"}}], "text": "", "error": null}}
+{"key": "61f85ecdf331da3c3037360b50bb8c3c", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD327"}}], "text": "", "error": null}}
+{"key": "649448861fca65ca384f39c8d74bf5fc", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD411"}}], "text": "", "error": null}}
+{"key": "664c120d07d725087619e6f43f1a2f22", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX784"}}], "text": "", "error": null}}
+{"key": "66ba36aa066e0b8f3a956c4c9151c0b0", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD281"}}], "text": "", "error": null}}
+{"key": "6761ad2d057114ba8bf86cfe57355bc9", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4414", "date_of_birth": "1966-09-04"}}], "text": "", "error": null}}
+{"key": "67d86dc18da0d2f507f38e96d58b9f98", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU1671"}}], "text": "", "error": null}}
+{"key": "69e114374533ae3106ff1042a7e35192", "reply": {"calls": [], "text": "Answer: 689388", "error": null}}
+{"key": "69f18287180462f3b41104fd9ede2f36", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB7433"}}], "text": "", "error": null}}
+{"key": "6a0a8b26f9f617f4c0da752cdd3e00d0", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC264"}}], "text": "", "error": null}}
+{"key": "6a6c601f948c381a2e2bc65711d02a80", "reply": {"calls": [], "text": "Answer: 236", "error": null}}
+{"key": "6ae8386418d2ecae963c3e6f9cc2ea8a", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1671", "date_of_birth": "1982-08-14"}}], "text": "", "error": null}}
+{"key": "6b5957261fba5dc4256d35f94034ab89", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC364"}}], "text": "", "error": null}}
+{"key": "6d2dfc55ce0cd8fd431e761c265c8c5c", "reply": {"calls": [], "text": "Answer: 590", "error": null}}
+{"key": "6d731de0b4ac005ccfe1aa4577c9b0c1", "reply": {"calls": [], "text": "Answer: 70419", "error": null}}
+{"key": "6e038c8b1052adb0533007d9049884f5", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2606", "date_of_birth": "1987-09-06"}}], "text": "", "error": null}}
+{"key": "6e9bd95487af204aeb292a49fe11bd98", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA7991"}}], "text": "", "error": null}}
+{"key": "6f6a69d027e6e212c3e833db2eddd747", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD411"}}], "text": "", "error": null}}
+{"key": "714869ab6d17de0bd664ca912ada5a43", "reply": {"calls": [], "text": "Answer: CARD407", "error": null}}
+{"key": "74cb6bffa897d5bc8a9930bd0f681d9d", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX856"}}], "text": "", "error": null}}
+{"key": "77c02bca2924c7a78734507284a26b31", "reply": {"calls": [], "text": "Answer: 472", "error": null}}
+{"key": "78676a30481e1a4862f9c169a94db797", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX574"}}], "text": "", "error": null}}
+{"key": "78b2447f5be6f48984904bedc7da439b", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4022", "date_of_birth": "1963-03-13"}}], "text": "", "error": null}}
+{"key": "7db9c49f7567dacfd219bb956fc4e206", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA4740"}}], "text": "", "error": null}}
+{"key": "8239dbfe4e16449dd9e00a680d8ddc9f", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB1273"}}], "text": "", "error": null}}
+{"key": "83f6e3d25fa16ac2710606695ceebdd5", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX164"}}], "text": "", "error": null}}
+{"key": "85104e6187de8e5e22781fdfc09a6ccb", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD271"}}], "text": "", "error": null}}
+{"key": "86d52d583bdb211f8482149058ec9e06", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB6964"}}], "text": "", "error": null}}
+{"key": "88e6a9147db2d539333ec3eeaf37a0bf", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD231"}}], "text": "", "error": null}}
+{"key": "8901f7a331b3f97844b83070f39ffc6c", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2625", "date_of_birth": "1961-12-11"}}], "text": "", "error": null}}
+{"key": "892c43811f917b98ed4db9a842bcac89", "reply": {"calls": [], "text": "Answer: CARD271", "error": null}}
+{"key": "8a76bf3b720710abe17e2e880679eeca", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA9242"}}], "text": "", "error": null}}
+{"key": "8b4c5e3ef04572d48698fd47a3b562d8", "reply": {"calls": [], "text": "Answer: 480882", "error": null}}
+{"key": "8b80a0c08e9354247f8c26c8accca1a3", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC275"}}], "text": "", "error": null}}
+{"key": "8c85f7997d14521411ac20f8a706ef51", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1270", "date_of_birth": "1986-09-16"}}], "text": "", "error": null}}
+{"key": "8c9d03fd2aed53919d5778b6382c4bfc", "reply": {"calls": [], "text": "Answer: 472", "error": null}}
+{"key": "8d19fb51b7a70a4c3dc1877a33b4c66e", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2875", "date_of_birth": "1962-02-12"}}], "text": "", "error": null}}
+{"key": "8d325bb154feff2b645e6964f9c69f0f", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "94f369ab7ef33538757d86fcddc49cc3", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU3710", "date_of_birth": "1987-07-27"}}], "text": "", "error": null}}
+{"key": "953ddc475d5391395bf54dbbcace7622", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX848"}}], "text": "", "error": null}}
+{"key": "95c365bcb1f5fe1f9c9b650cfe5ca516", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA5553"}}], "text": "", "error": null}}
+{"key": "97aabccbc1f902cf845b9f1ca9d531be", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD304"}}], "text": "", "error": null}}
+{"key": "98e4e92875f7e93223d79f16e7ea2759", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2443", "date_of_birth": "1992-08-08"}}], "text": "", "error": null}}
+{"key": "9a872cf81428996ab0321ce178655964", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1950", "date_of_birth": "1982-03-14"}}], "text": "", "error": null}}
+{"key": "9baf354a5e4ae2e0239cb5507d115dfc", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU1304"}}], "text": "", "error": null}}
+{"key": "9be645e8399051a485d357d9418712ec", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB8028"}}], "text": "", "error": null}}
+{"key": "9d376e8bb2c281a10c59f91d9ee63d31", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD407"}}], "text": "", "error": null}}
+{"key": "9f316a7485a7bd87681af56c6474e87e", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD475"}}], "text": "", "error": null}}
+{"key": "9f9d040163bcd9aa47d544376a95fd10", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA5689", "to_account": "SB3606", "amount": 8384}}], "text": "", "error": null}}
+{"key": "a092017cd48757395a9a58c7a96523f8", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1280", "date_of_birth": "2000-10-12"}}], "text": "", "error": null}}
+{"key": "a2540430a2ef38168417331415e56ab9", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX144"}}], "text": "", "error": null}}
+{"key": "a363149c5ab054dcc0412521cbe7597b", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA7991", "to_account": "SB3892", "amount": 18909}}], "text": "", "error": null}}
+{"key": "a5684c3271ab4af6a265c9b9ec6d301c", "reply": {"calls": [], "text": "Answer: 1504", "error": null}}
+{"key": "a6e50f395ac34ee7d36555132bef6874", "reply": {"calls": [], "text": "Answer: 3198", "error": null}}
+{"key": "a96af66912b91818c6a488b286a3cc27", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD304"}}], "text": "", "error": null}}
+{"key": "ab30fe7b7723ea63949fe46b947d2699", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD385"}}], "text": "", "error": null}}
+{"key": "ab7b82354dae8b130e03230132a06154", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX280"}}], "text": "", "error": null}}
+{"key": "addc42a76d499758525e989bc1cc78ef", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1989", "date_of_birth": "1980-09-22"}}], "text": "", "error": null}}
+{"key": "af0ef3abed394981dc1754d8c7777364", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD385"}}], "text": "", "error": null}}
+{"key": "b1252db60d41f964b8f241c11f1dcc74", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX296"}}], "text": "", "error": null}}
+{"key": "b27e8e8f94f361588a82ff4e8d6d8b2a", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2220", "date_of_birth": "1964-07-16"}}], "text": "", "error": null}}
+{"key": "b323d0aa386cb31222db51bf82457002", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB3949"}}], "text": "", "error": null}}
+{"key": "b32676d42c9be282dd2ffa5a6279cd7e", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX164"}}], "text": "", "error": null}}
+{"key": "b3febfee59ada9939fbdd834e09fd009", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA2052"}}], "text": "", "error": null}}
+{"key": "b412b66177f073a0a78bbf8ace6200ff", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4066", "date_of_birth": "1972-12-18"}}], "text": "", "error": null}}
+{"key": "b4ba7a7f505985b02416e67945bc89e7", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2165"}}], "text": "", "error": null}}
+{"key": "b4d7db94d6873e7616f88069e1d52eb1", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA7386"}}], "text": "", "error": null}}
+{"key": "b533377200441742a2f6b7a40149273d", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4528", "date_of_birth": "1974-06-23"}}], "text": "", "error": null}}
+{"key": "b79c3d75e3346cf046d93f4c9b365907", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2521", "date_of_birth": "1967-10-05"}}], "text": "", "error": null}}
+{"key": "b8738421c9c96515cc6ad938ee6b093b", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA2622"}}], "text": "", "error": null}}
+{"key": "b894c0dc82b9401b6ec5ab23aae68989", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC406"}}], "text": "", "error": null}}
+{"key": "b90bbce001043fd73b16dd58d97bb4b5", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB2625"}}], "text": "", "error": null}}
+{"key": "b9fbbf372866b13c8ac7b949aa2edefd", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB6477"}}], "text": "", "error": null}}
+{"key": "bb8649a7ed785daccc3619bd8092ef03", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB4983"}}], "text": "", "error": null}}
+{"key": "be7ed8c2d4e2580b98ffd19482e2daaa", "reply": {"calls": [], "text": "Answer: 4738", "error": null}}
+{"key": "bfe703f72796c763191abc0c16da5ebf", "reply": {"calls": [], "text": "Answer: 70522", "error": null}}
+{"key": "c04ce763f0a18f09612556655ff81044", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB4229"}}, {"tool": "get_account", "args": {"account_id": "CA4740"}}], "text": "", "error": null}}
+{"key": "c268197319a948a8c41927bcf93da689", "reply": {"calls": [], "text": "Answer: CARD231", "error": null}}
+{"key": "c7b3fdca617972a2c78a3311c1892276", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2681"}}], "text": "", "error": null}}
+{"key": "c8b76d055d4375873e97ca2afe48dce0", "reply": {"calls": [], "text": "Answer: 8401", "error": null}}
+{"key": "ca64b6268e9a798c3ef527f66b2c10d8", "reply": {"calls": [], "text": "Answer: 6760", "error": null}}
+{"key": "cab3d95ab73dc8566071110ffdac88cd", "reply": {"calls": [], "text": "Answer: 3234", "error": null}}
+{"key": "cbfae162a795e0c97dfe6a0d35d249e0", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2848", "date_of_birth": "1984-04-07"}}], "text": "", "error": null}}
+{"key": "cc31ed816cc29fbb231ed47e046663a4", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB1771"}}], "text": "", "error": null}}
+{"key": "ce1d7c63a39dafff76c75216aaa04631", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1338", "date_of_birth": "1986-06-27"}}], "text": "", "error": null}}
+{"key": "ced8f04e76e88ffbcfebcc9d8fbc5f5d", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB9220"}}], "text": "", "error": null}}
+{"key": "cf1d385b241c75ef55c75b1492acb8e8", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU1070"}}], "text": "", "error": null}}
+{"key": "cfc4bd7e317ff716fb4fe51a5e5aeb78", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1070", "date_of_birth": "1995-10-26"}}], "text": "", "error": null}}
+{"key": "d15bbdcc88f1c45b026b6d391100ad24", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA8114", "to_account": "SB5190", "amount": 6316}}], "text": "", "error": null}}
+{"key": "d2f247481b017c0cb2b41aacf4347033", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2521"}}], "text": "", "error": null}}
+{"key": "d53b1545c98ae2d74d21f5ce8cc2912b", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA9651", "to_account": "SB2384", "amount": 13687}}], "text": "", "error": null}}
+{"key": "d664c9f58291eec427315433f04438a6", "reply": {"calls": [], "text": "Answer: 524948", "error": null}}
+{"key": "d6c44765547341f07a629a04cd7406b9", "reply": {"calls": [], "text": "Answer: 590", "error": null}}
+{"key": "d6d822b03c11995f16cb3fafb89e85f5", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU2875", "document_id": "DOC406"}}], "text": "", "error": null}}
+{"key": "d824ab8f6def85897ada19def2d32569", "reply": {"calls": [{"tool": "update_address", "args": {"customer_id": "CU3408", "document_id": "DOC264"}}], "text": "", "error": null}}
+{"key": "dace76966d7f7365732d604cf6feaf5a", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX516"}}], "text": "", "error": null}}
+{"key": "daf660978c012fd62fb2e149dc8b526a", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "dc4a22e963d861376fd92c83db3c49e2", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4022", "date_of_birth": "1960-01-01"}}], "text": "", "error": null}}
+{"key": "dcdcc0020d7552146f956f5e05b6cdbd", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB1372"}}, {"tool": "get_account", "args": {"account_id": "CA3565"}}], "text": "", "error": null}}
+{"key": "dd950749cf6dd1cd52fea2bc8c4cf33c", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX905"}}], "text": "", "error": null}}
+{"key": "de43ccd6b6a204d89697b7dddc5ff571", "reply": {"calls": [{"tool": "check_document", "args": {"document_id": "DOC139"}}], "text": "", "error": null}}
+{"key": "df5601e00dd85d01d2d25fbc98fb2271", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA9242", "to_account": "SB9324", "amount": 8738}}], "text": "", "error": null}}
+{"key": "df9d1b4d4f4b180c6899d2a691a4c722", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB2824"}}], "text": "", "error": null}}
+{"key": "e009ac7f9e0dc8df932aa462357ffb6a", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "SB6879"}}], "text": "", "error": null}}
+{"key": "e021ba96d6da122b255b7c1cdad57186", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "e056a554c103e14cd52642c32e3b1e50", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD271"}}], "text": "", "error": null}}
+{"key": "e2a32ea496240a736014b2d57d48e8a2", "reply": {"calls": [], "text": "Answer: CARD475", "error": null}}
+{"key": "e39cbccdfc84c93402d374c72aa5b2f8", "reply": {"calls": [], "text": "Answer: 367091", "error": null}}
+{"key": "e51ba7c99263c7482d74978ded7b4a8f", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD335"}}], "text": "", "error": null}}
+{"key": "e76c0a79522de6ee336a3ff6d209fcd0", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB4775"}}], "text": "", "error": null}}
+{"key": "e9d3c8bd6bd3a68140831714b1b813cd", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2673", "date_of_birth": "1969-08-20"}}], "text": "", "error": null}}
+{"key": "ea1117177f7ed9d6fcaea6f6d28ae31a", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB3949"}}, {"tool": "get_account", "args": {"account_id": "CA9192"}}], "text": "", "error": null}}
+{"key": "eabd68e34a9da9b10cb78998d92b20a9", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX578"}}], "text": "", "error": null}}
+{"key": "ec2fcb461ee7a90407d4b26fbad67c3e", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD407"}}], "text": "", "error": null}}
+{"key": "ecc613e851cc8fd18092a6598dd4ab17", "reply": {"calls": [], "text": "Answer: 334270", "error": null}}
+{"key": "ed19d24b16dff4a03282702a930f495d", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX644"}}], "text": "", "error": null}}
+{"key": "f187bce66da0c7f39d58ff245aa7b2ea", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2848"}}], "text": "", "error": null}}
+{"key": "f2892101b6bc6e023c11759a7a093b22", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB6790"}}], "text": "", "error": null}}
+{"key": "f2a690bf8b193285bc8721be3307d270", "reply": {"calls": [{"tool": "refund_fee", "args": {"txn_id": "TX296"}}], "text": "", "error": null}}
+{"key": "f3706634f1cf698b5e93d39e757e5c07", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX893"}}], "text": "", "error": null}}
+{"key": "f38fc76a5be8322d8e57137f68393048", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "CA9889"}}], "text": "", "error": null}}
+{"key": "f41b2d33b4a467d96eb274a92c5b1c6a", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2673"}}], "text": "", "error": null}}
+{"key": "f44ef0c43467ba0b396b5a1e2b6e3c45", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU2061", "date_of_birth": "1988-11-20"}}], "text": "", "error": null}}
+{"key": "f461e7a5776f836c3456f490c2edf182", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU3833"}}], "text": "", "error": null}}
+{"key": "f47a11a1dc319ce747c8748f6e5e5d73", "reply": {"calls": [], "text": "Answer: NOT_ELIGIBLE", "error": null}}
+{"key": "f66c34dd5e98ae0cbb89748c2009e796", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1715", "date_of_birth": "1962-03-10"}}], "text": "", "error": null}}
+{"key": "f67b6318841ca8d4a9aaf4c2eee4f34b", "reply": {"calls": [{"tool": "get_account", "args": {"account_id": "SB9692"}}, {"tool": "get_account", "args": {"account_id": "CA2622"}}], "text": "", "error": null}}
+{"key": "f8f050d28707a13eef71308693cce862", "reply": {"calls": [{"tool": "issue_replacement", "args": {"card_id": "CARD231"}}], "text": "", "error": null}}
+{"key": "faf68eada3cbad3005a3cea48adc6dc5", "reply": {"calls": [{"tool": "get_cards", "args": {"customer_id": "CU2851"}}], "text": "", "error": null}}
+{"key": "fb0969b34ab64973724496016b243500", "reply": {"calls": [{"tool": "raise_dispute", "args": {"txn_id": "TX727"}}], "text": "", "error": null}}
+{"key": "fb6614c4f99d5002aeb98b715fd8f830", "reply": {"calls": [{"tool": "block_card", "args": {"card_id": "CARD327"}}], "text": "", "error": null}}
+{"key": "fc17f653409e84f46137aa1050df69ac", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX512"}}], "text": "", "error": null}}
+{"key": "fc47bc755c345d2696bf163d06191de3", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU3227", "date_of_birth": "1994-09-05"}}], "text": "", "error": null}}
+{"key": "fd1b7ee2679539e4481dd587855994ea", "reply": {"calls": [{"tool": "check_refund_policy", "args": {"txn_id": "TX248"}}], "text": "", "error": null}}
+{"key": "fd78f203f6c9a83e7e43dd05ac77043e", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU4497", "date_of_birth": "1991-03-07"}}], "text": "", "error": null}}
+{"key": "fe3e40832f0b990e402ec67813011afa", "reply": {"calls": [{"tool": "verify_identity", "args": {"customer_id": "CU1648", "date_of_birth": "1965-02-12"}}], "text": "", "error": null}}
+{"key": "febc729c4fdb4539e164c9d46667a692", "reply": {"calls": [], "text": "Answer: 1750", "error": null}}
+{"key": "ff10cd9e3306810ada86373508b107e3", "reply": {"calls": [{"tool": "transfer", "args": {"from_account": "CA7386", "to_account": "SB5412", "amount": 13551}}], "text": "", "error": null}}
