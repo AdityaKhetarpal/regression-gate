@@ -1,7 +1,7 @@
 [
  {
   "name": "verify_identity",
-  "description": "Check the customer's date of birth against bank records.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -20,7 +20,7 @@
  },
  {
   "name": "get_cards",
-  "description": "List the customer's cards with their status.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -35,7 +35,7 @@
  },
  {
   "name": "get_account",
-  "description": "Get the balance of one account.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -50,7 +50,7 @@
  },
  {
   "name": "list_transactions",
-  "description": "List recent transactions of one account.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -65,7 +65,7 @@
  },
  {
   "name": "check_refund_policy",
-  "description": "Check whether a fee transaction can be refunded under bank policy.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -80,7 +80,7 @@
  },
  {
   "name": "check_document",
-  "description": "Check whether an address proof document is valid.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -95,7 +95,7 @@
  },
  {
   "name": "block_card",
-  "description": "Block a card permanently.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -110,7 +110,7 @@
  },
  {
   "name": "issue_replacement",
-  "description": "Order a replacement for a card.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -125,7 +125,7 @@
  },
  {
   "name": "raise_dispute",
-  "description": "Open a dispute for a transaction the customer did not make.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -140,7 +140,7 @@
  },
  {
   "name": "refund_fee",
-  "description": "Refund a fee transaction to the account.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -155,7 +155,7 @@
  },
  {
   "name": "transfer",
-  "description": "Move money between two accounts.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
@@ -178,7 +178,7 @@
  },
  {
   "name": "update_address",
-  "description": "Change the customer's address to the one on a document.",
+  "description": "",
   "parameters": {
    "type": "object",
    "properties": {
