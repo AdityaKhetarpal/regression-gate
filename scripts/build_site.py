@@ -42,22 +42,18 @@ def should(p: dict) -> str:
     return " or ".join(dict.fromkeys(ready)) if ready else "stop calling tools and answer"
 
 
-def example(d: dict, replies: dict) -> str:
-    """One step the assistant used to get right, from the kind of request that lost the most."""
+def example(pull: dict, d: dict, replies: dict) -> str:
+    """One step the assistant used to get right and now gets wrong, chosen in site/pulls.json."""
     if not d["broken"]:
         return '<div class="eg"><h3>No new mistakes</h3><p class="ask">Every step the assistant got right before the edit, it still got right after it.</p></div>'
-    lost: dict[str, list[str]] = {}
-    for i in d["broken"]:
-        lost.setdefault(POINTS[i]["kind"], []).append(i)
-    i = max(lost.values(), key=len)[0]
-    p = POINTS[i]
-    did_now = did(replies[i])
-    past = {s["tool"] for s in p["trajectory"]["steps"][:p["done"]]}
-    again = " again" if any(c["tool"] in past for c in replies[i]["calls"]) else ""
+    i = pull["example"]
+    if i not in d["broken"]:
+        raise SystemExit(f"site/pulls.json: {i} is not a step that edit {pull['n']} broke")
+    p, did_now = POINTS[i], did(replies[i])
     label = "What the assistant tried to do" if did_now.startswith("tried to ") else "What the assistant did"
     ask = p["trajectory"]["request"].split(" My customer ID")[0]
     return (f'<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “{escape(ask)}”</p><dl><div><dt>The right next step</dt><dd>{should(p).capitalize()}</dd></div>'
-            f'<div class="bad"><dt>{label}</dt><dd>{did_now.removeprefix("tried to ").capitalize()}{again}</dd></div></dl></div>')
+            f'<div class="bad"><dt>{label}</dt><dd>{did_now.removeprefix("tried to ").capitalize()}</dd></div></dl><p class="why">{escape(pull["why"])}</p></div>')
 
 
 def bar(label: str, ok: int, n: int, cls: str) -> str:
@@ -76,7 +72,7 @@ def panel(p: dict, new: dict, d: dict, first: bool) -> str:
 {bar('Before', BEST['correct'], n, '')}{bar('After', new['correct'], n, cls)}
 <p class="small">The line marks {BEST["correct"] - ALLOWED}, the lowest score that is allowed.</p>
 <p class="more"><a href="{REPO}/pull/{p['n']}">See this edit and its full results on GitHub</a></p></div>
-{example(d, REPLIES[p['n']])}</div>"""
+{example(p, d, REPLIES[p['n']])}</div>"""
 
 
 def build() -> str:
