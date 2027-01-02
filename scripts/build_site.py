@@ -14,14 +14,15 @@ sys.path.insert(0, str(ROOT))
 from regression_gate import gate, golden  # noqa: E402
 
 REPO = "https://github.com/AdityaKhetarpal/regression-gate"
-DO = {"verify_identity": "confirm the customer's identity", "get_cards": "list the customer's cards", "get_account": "look up the account balance",
-      "list_transactions": "list the account's transactions", "check_refund_policy": "check the refund policy", "check_document": "check the document",
+DO = {"verify_identity": "confirm the customer’s identity", "get_cards": "list the customer’s cards", "get_account": "look up the account balance",
+      "list_transactions": "list the account’s transactions", "check_refund_policy": "check the refund policy", "check_document": "check the document",
       "block_card": "block a card", "issue_replacement": "order a new card", "raise_dispute": "dispute a payment", "refund_fee": "refund the fee",
       "transfer": "move the money", "update_address": "change the address"}
 ROWS = golden.load(ROOT / "golden" / "trajectories.jsonl")
 POINTS = {p["id"]: p for p in golden.points(ROWS)}
 PULLS = json.loads((ROOT / "site" / "pulls.json").read_text(encoding="utf-8"))
 BEST = json.loads((ROOT / "results" / "baseline.json").read_text(encoding="utf-8"))
+ALLOWED = 2 * BEST["total"] // 100  # right steps an edit may lose: 2 points of the score
 REPLIES = {p["n"]: json.loads((ROOT / "results" / "pulls" / f"{p['n']}.json").read_text(encoding="utf-8")) for p in PULLS}
 
 
@@ -44,15 +45,19 @@ def should(p: dict) -> str:
 def example(d: dict, replies: dict) -> str:
     """One step the assistant used to get right, from the kind of request that lost the most."""
     if not d["broken"]:
-        return ""
+        return '<div class="eg"><h3>No new mistakes</h3><p class="ask">Every step the assistant got right before the edit, it still got right after it.</p></div>'
     lost: dict[str, list[str]] = {}
     for i in d["broken"]:
         lost.setdefault(POINTS[i]["kind"], []).append(i)
     i = max(lost.values(), key=len)[0]
     p = POINTS[i]
+    did_now = did(replies[i])
+    past = {s["tool"] for s in p["trajectory"]["steps"][:p["done"]]}
+    again = " again" if any(c["tool"] in past for c in replies[i]["calls"]) else ""
+    label = "What the assistant tried to do" if did_now.startswith("tried to ") else "What the assistant did"
     ask = p["trajectory"]["request"].split(" My customer ID")[0]
-    return (f'<div class="eg"><h3>For example</h3><p class="ask">A customer wrote: “{escape(ask)}”</p><dl><div><dt>The right next step</dt><dd>{should(p).capitalize()}</dd></div>'
-            f'<div class="bad"><dt>What the assistant did</dt><dd>{did(replies[i]).removeprefix("tried to ").capitalize()}</dd></div></dl></div>')
+    return (f'<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “{escape(ask)}”</p><dl><div><dt>The right next step</dt><dd>{should(p).capitalize()}</dd></div>'
+            f'<div class="bad"><dt>{label}</dt><dd>{did_now.removeprefix("tried to ").capitalize()}{again}</dd></div></dl></div>')
 
 
 def bar(label: str, ok: int, n: int, cls: str) -> str:
@@ -62,11 +67,13 @@ def bar(label: str, ok: int, n: int, cls: str) -> str:
 def panel(p: dict, new: dict, d: dict, first: bool) -> str:
     word, cls = ("Allowed", "pass") if d["passed"] else ("Stopped", "stop")
     lost, n = BEST["correct"] - new["correct"], new["total"]
-    change = f"The assistant got {abs(lost)} {'fewer' if lost > 0 else 'more'} step{'' if abs(lost) == 1 else 's'} right." if lost else "Nothing changed."
+    change = f"The assistant got {abs(lost)} {'fewer' if lost > 0 else 'more'} step{'' if abs(lost) == 1 else 's'} right." if lost else "The score did not change."
+    if lost > 0:
+        change += f" The limit is {ALLOWED}."
     return f"""<div class="panel wrap" data-n="{p['n']}"{'' if first else ' hidden'}>
 <div><p class="verdict {cls}">{word}</p><p>{escape(p['plain'])}</p><h3>{change}</h3>
 {bar('Before', BEST['correct'], n, '')}{bar('After', new['correct'], n, cls)}
-<p class="more"><a href="{REPO}/pull/{p['n']}">See the full report on GitHub</a></p></div>
+<p class="more"><a href="{REPO}/pull/{p['n']}">See this edit and its full results on GitHub</a></p></div>
 {example(d, REPLIES[p['n']])}</div>"""
 
 
@@ -81,7 +88,7 @@ def build() -> str:
                  f'<b class="res {"pass" if ok else "stop"}">{"Allowed" if ok else "Stopped"}</b></button>')
     fill = {
         "TAG": escape(first["title"]), "TABS": tabs, "PANELS": "".join(panel(p, scored[p["n"]], verdicts[p["n"]], p is first) for p in PULLS),
-        "TRAJ": str(len(ROWS)), "POINTS": str(BEST["total"]), "ALLOWED": str(2 * BEST["total"] // 100), "REPO": REPO,
+        "TRAJ": str(len(ROWS)), "POINTS": str(BEST["total"]), "ALLOWED": str(ALLOWED), "BLOCK": str(ALLOWED + 1), "REPO": REPO,
     }
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     for k, v in fill.items():

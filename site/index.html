@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regression Gate: stop edits that make an AI assistant worse</title>
-<meta name="description" content="Every time someone edits an AI bank assistant, Regression Gate tests it again. If the assistant got worse, the edit is stopped.">
+<meta name="description" content="Regression Gate tests a bank’s AI assistant after every edit. If the assistant got clearly worse, the edit is stopped.">
 <meta property="og:title" content="Regression Gate: stop edits that make an AI assistant worse">
-<meta property="og:description" content="Every edit to the AI assistant is tested. If the assistant got worse, the edit is stopped.">
+<meta property="og:description" content="Every edit to a bank’s AI assistant is tested. If the assistant got clearly worse, the edit is stopped.">
 <meta name="theme-color" content="#10204d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,13 +16,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="dark"><div class="wrap bar">
   <a class="brand" href="#main"><svg viewBox="8 14 48 42" aria-hidden="true"><path d="M11 18h9v36h-9z" fill="#fff"/><path d="M20 22h9v11h-9zM38 22h9v11h-9z" fill="#ff5a45"/><path d="M29 22h9v11h-9zM47 22h8v11h-8z" fill="#fff"/></svg>Regression Gate</a>
-  <a class="gh" href="{{REPO}}">GitHub</a>
+  <a class="gh" href="{{REPO}}">Code on GitHub</a>
 </div></header>
 <main id="main">
 <div class="dark">
 <div class="wrap hero">
   <h1>Bad edits stop here.</h1>
-  <p>An AI assistant at a bank can get worse after one small edit. This gate tests it after every edit. If it got worse, the edit never reaches customers.</p>
+  <p>One small edit can make a bank’s AI assistant worse. This gate tests the assistant after every edit. If it got clearly worse, the edit is stopped before it reaches customers.</p>
 </div>
 <div class="lane" aria-hidden="true"><div class="wrap"><div class="tag" id="tag">{{TAG}}</div><div class="post"></div><div class="arm"></div><div class="sign">Customers</div></div></div>
 </div>
@@ -36,15 +36,16 @@
 <section class="s grey"><div class="wrap">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><h3>Test</h3><p>After each edit, the assistant handles {{TRAJ}} practice requests, with {{POINTS}} steps in total. The right steps are already known.</p></li>
-    <li><h3>Compare</h3><p>The gate counts the right steps and compares them with the assistant's best score so far.</p></li>
-    <li><h3>Decide</h3><p>Up to {{ALLOWED}} steps fewer is fine. If it loses more than that, the edit is stopped.</p></li>
+    <li><h3>Test</h3><p>After each edit, the assistant works through {{TRAJ}} practice requests. They add up to {{POINTS}} steps, such as checking who the customer is. The right steps are already known.</p></li>
+    <li><h3>Compare</h3><p>The gate counts how many steps the assistant got right and compares that with its best score so far.</p></li>
+    <li><h3>Decide</h3><p>An edit may cost the assistant up to {{ALLOWED}} right steps. If it costs {{BLOCK}} or more, the edit is stopped.</p></li>
   </ol>
 </div></section>
 
 <section class="s"><div class="wrap note">
   <h2>Good to know</h2>
-  <p>The bank and its customers are made up. The assistant is a small, free AI model, so it makes mistakes even before any edit. The gate only checks that an edit does not make it clearly worse.</p>
+  <p>The bank and its customers are made up. The assistant runs on a small, free AI model, so it makes mistakes even before an edit. The gate only checks that an edit does not make it clearly worse.</p>
+  <p>An extra look-up counts as a wrong step, even when it does no harm.</p>
   <p>To use the gate on your own AI assistant, follow the <a href="{{REPO}}#use-it-in-your-repository">setup steps on GitHub</a>.</p>
 </div></section>
 </main>

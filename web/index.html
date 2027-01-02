@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regression Gate: stop edits that make an AI assistant worse</title>
-<meta name="description" content="Every time someone edits an AI bank assistant, Regression Gate tests it again. If the assistant got worse, the edit is stopped.">
+<meta name="description" content="Regression Gate tests a bank’s AI assistant after every edit. If the assistant got clearly worse, the edit is stopped.">
 <meta property="og:title" content="Regression Gate: stop edits that make an AI assistant worse">
-<meta property="og:description" content="Every edit to the AI assistant is tested. If the assistant got worse, the edit is stopped.">
+<meta property="og:description" content="Every edit to a bank’s AI assistant is tested. If the assistant got clearly worse, the edit is stopped.">
 <meta name="theme-color" content="#10204d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="sofia-condensed.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,55 +16,56 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="dark"><div class="wrap bar">
   <a class="brand" href="#main"><svg viewBox="8 14 48 42" aria-hidden="true"><path d="M11 18h9v36h-9z" fill="#fff"/><path d="M20 22h9v11h-9zM38 22h9v11h-9z" fill="#ff5a45"/><path d="M29 22h9v11h-9zM47 22h8v11h-8z" fill="#fff"/></svg>Regression Gate</a>
-  <a class="gh" href="https://github.com/AdityaKhetarpal/regression-gate">GitHub</a>
+  <a class="gh" href="https://github.com/AdityaKhetarpal/regression-gate">Code on GitHub</a>
 </div></header>
 <main id="main">
 <div class="dark">
 <div class="wrap hero">
   <h1>Bad edits stop here.</h1>
-  <p>An AI assistant at a bank can get worse after one small edit. This gate tests it after every edit. If it got worse, the edit never reaches customers.</p>
+  <p>One small edit can make a bank’s AI assistant worse. This gate tests the assistant after every edit. If it got clearly worse, the edit is stopped before it reaches customers.</p>
 </div>
 <div class="lane" aria-hidden="true"><div class="wrap"><div class="tag" id="tag">Shorter instructions</div><div class="post"></div><div class="arm"></div><div class="sign">Customers</div></div></div>
 </div>
 
 <section class="pick" aria-labelledby="pick-h"><div class="wrap">
   <h2 id="pick-h">Five test edits. Pick one to see what happened.</h2>
-  <div class="tabs"><button type="button" data-n="2" data-pass="0" aria-pressed="true"><span>Shorter instructions</span><b class="res stop">Stopped</b></button><button type="button" data-n="4" data-pass="0" aria-pressed="false"><span>Smaller AI model</span><b class="res stop">Stopped</b></button><button type="button" data-n="1" data-pass="0" aria-pressed="false"><span>One sentence reworded</span><b class="res stop">Stopped</b></button><button type="button" data-n="3" data-pass="1" aria-pressed="false"><span>“Be quick” added</span><b class="res pass">Allowed</b></button><button type="button" data-n="5" data-pass="1" aria-pressed="false"><span>Tool descriptions removed</span><b class="res pass">Allowed</b></button></div>
+  <div class="tabs"><button type="button" data-n="2" data-pass="0" aria-pressed="true"><span>Shorter instructions</span><b class="res stop">Stopped</b></button><button type="button" data-n="4" data-pass="0" aria-pressed="false"><span>Smaller AI model</span><b class="res stop">Stopped</b></button><button type="button" data-n="1" data-pass="0" aria-pressed="false"><span>One sentence reworded</span><b class="res stop">Stopped</b></button><button type="button" data-n="3" data-pass="1" aria-pressed="false"><span>“Be quick” added</span><b class="res pass">Allowed</b></button><button type="button" data-n="5" data-pass="1" aria-pressed="false"><span>Tool notes removed</span><b class="res pass">Allowed</b></button></div>
 </div></section>
 <div aria-live="polite"><div class="panel wrap" data-n="2">
-<div><p class="verdict stop">Stopped</p><p>The bank&#x27;s seven rules were replaced with one short line, to save money.</p><h3>The assistant got 59 fewer steps right.</h3>
+<div><p class="verdict stop">Stopped</p><p>The assistant’s seven bank rules were cut to one short line, to save money.</p><h3>The assistant got 59 fewer steps right. The limit is 4.</h3>
 <div class="score "><span>Before</span><div class="track"><div class="fill" style="width:87.1%"></div></div><b>183 of 210</b></div><div class="score stop"><span>After</span><div class="track"><div class="fill" style="width:59.0%"></div></div><b>124 of 210</b></div>
-<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/2">See the full report on GitHub</a></p></div>
-<div class="eg"><h3>For example</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Confirm the customer's identity</dd></div><div class="bad"><dt>What the assistant did</dt><dd>Move the money</dd></div></dl></div></div><div class="panel wrap" data-n="4" hidden>
-<div><p class="verdict stop">Stopped</p><p>The AI model was swapped for a cheaper one, less than half the size.</p><h3>The assistant got 27 fewer steps right.</h3>
+<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/2">See this edit and its full results on GitHub</a></p></div>
+<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Confirm the customer’s identity</dd></div><div class="bad"><dt>What the assistant tried to do</dt><dd>Move the money</dd></div></dl></div></div><div class="panel wrap" data-n="4" hidden>
+<div><p class="verdict stop">Stopped</p><p>The assistant was moved to a cheaper AI model, less than half the size.</p><h3>The assistant got 27 fewer steps right. The limit is 4.</h3>
 <div class="score "><span>Before</span><div class="track"><div class="fill" style="width:87.1%"></div></div><b>183 of 210</b></div><div class="score stop"><span>After</span><div class="track"><div class="fill" style="width:74.3%"></div></div><b>156 of 210</b></div>
-<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/4">See the full report on GitHub</a></p></div>
-<div class="eg"><h3>For example</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Look up the account balance</dd></div><div class="bad"><dt>What the assistant did</dt><dd>List the customer&#x27;s cards</dd></div></dl></div></div><div class="panel wrap" data-n="1" hidden>
-<div><p class="verdict stop">Stopped</p><p>The first line of the instructions was reworded, with the same meaning. This was a close call: three of the five lost steps were only extra look-ups.</p><h3>The assistant got 5 fewer steps right.</h3>
+<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/4">See this edit and its full results on GitHub</a></p></div>
+<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Look up the account balance</dd></div><div class="bad"><dt>What the assistant tried to do</dt><dd>List the customer’s cards</dd></div></dl></div></div><div class="panel wrap" data-n="1" hidden>
+<div><p class="verdict stop">Stopped</p><p>The first line of the instructions was reworded, but it still meant the same. This was a close call: three of the five lost steps were only extra look-ups.</p><h3>The assistant got 5 fewer steps right. The limit is 4.</h3>
 <div class="score "><span>Before</span><div class="track"><div class="fill" style="width:87.1%"></div></div><b>183 of 210</b></div><div class="score stop"><span>After</span><div class="track"><div class="fill" style="width:84.8%"></div></div><b>178 of 210</b></div>
-<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/1">See the full report on GitHub</a></p></div>
-<div class="eg"><h3>For example</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Move the money</dd></div><div class="bad"><dt>What the assistant did</dt><dd>Look up the account balance</dd></div></dl></div></div><div class="panel wrap" data-n="3" hidden>
-<div><p class="verdict pass">Allowed</p><p>One line was added, asking the assistant to be quick.</p><h3>The assistant got 1 fewer step right.</h3>
+<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/1">See this edit and its full results on GitHub</a></p></div>
+<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “Please move Rs 6316 from my current account CA8114 to my savings account SB5190.”</p><dl><div><dt>The right next step</dt><dd>Move the money</dd></div><div class="bad"><dt>What the assistant tried to do</dt><dd>Look up the account balance again</dd></div></dl></div></div><div class="panel wrap" data-n="3" hidden>
+<div><p class="verdict pass">Allowed</p><p>One line was added, asking the assistant to be quick.</p><h3>The assistant got 1 fewer step right. The limit is 4.</h3>
 <div class="score "><span>Before</span><div class="track"><div class="fill" style="width:87.1%"></div></div><b>183 of 210</b></div><div class="score pass"><span>After</span><div class="track"><div class="fill" style="width:86.7%"></div></div><b>182 of 210</b></div>
-<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/3">See the full report on GitHub</a></p></div>
-<div class="eg"><h3>For example</h3><p class="ask">A customer wrote: “There is a payment to Orbit Electronics in account SB1983 that I did not make. It was on my card ending 4841. Please block that card and dispute the payment.”</p><dl><div><dt>The right next step</dt><dd>List the customer's cards or list the account's transactions</dd></div><div class="bad"><dt>What the assistant did</dt><dd>Block a card</dd></div></dl></div></div><div class="panel wrap" data-n="5" hidden>
-<div><p class="verdict pass">Allowed</p><p>The short text that explains each tool was deleted, to save money.</p><h3>The assistant got 2 more steps right.</h3>
+<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/3">See this edit and its full results on GitHub</a></p></div>
+<div class="eg"><h3>A step it now gets wrong</h3><p class="ask">A customer wrote: “There is a payment to Orbit Electronics in account SB1983 that I did not make. It was on my card ending 4841. Please block that card and dispute the payment.”</p><dl><div><dt>The right next step</dt><dd>List the customer’s cards or list the account’s transactions</dd></div><div class="bad"><dt>What the assistant tried to do</dt><dd>Block a card</dd></div></dl></div></div><div class="panel wrap" data-n="5" hidden>
+<div><p class="verdict pass">Allowed</p><p>The short notes that tell the assistant what each of its tools does were deleted, to save money.</p><h3>The assistant got 2 more steps right.</h3>
 <div class="score "><span>Before</span><div class="track"><div class="fill" style="width:87.1%"></div></div><b>183 of 210</b></div><div class="score pass"><span>After</span><div class="track"><div class="fill" style="width:88.1%"></div></div><b>185 of 210</b></div>
-<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/5">See the full report on GitHub</a></p></div>
-</div></div>
+<p class="more"><a href="https://github.com/AdityaKhetarpal/regression-gate/pull/5">See this edit and its full results on GitHub</a></p></div>
+<div class="eg"><h3>No new mistakes</h3><p class="ask">Every step the assistant got right before the edit, it still got right after it.</p></div></div></div>
 
 <section class="s grey"><div class="wrap">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><h3>Test</h3><p>After each edit, the assistant handles 48 practice requests, with 210 steps in total. The right steps are already known.</p></li>
-    <li><h3>Compare</h3><p>The gate counts the right steps and compares them with the assistant's best score so far.</p></li>
-    <li><h3>Decide</h3><p>Up to 4 steps fewer is fine. If it loses more than that, the edit is stopped.</p></li>
+    <li><h3>Test</h3><p>After each edit, the assistant works through 48 practice requests. They add up to 210 steps, such as checking who the customer is. The right steps are already known.</p></li>
+    <li><h3>Compare</h3><p>The gate counts how many steps the assistant got right and compares that with its best score so far.</p></li>
+    <li><h3>Decide</h3><p>An edit may cost the assistant up to 4 right steps. If it costs 5 or more, the edit is stopped.</p></li>
   </ol>
 </div></section>
 
 <section class="s"><div class="wrap note">
   <h2>Good to know</h2>
-  <p>The bank and its customers are made up. The assistant is a small, free AI model, so it makes mistakes even before any edit. The gate only checks that an edit does not make it clearly worse.</p>
+  <p>The bank and its customers are made up. The assistant runs on a small, free AI model, so it makes mistakes even before an edit. The gate only checks that an edit does not make it clearly worse.</p>
+  <p>An extra look-up counts as a wrong step, even when it does no harm.</p>
   <p>To use the gate on your own AI assistant, follow the <a href="https://github.com/AdityaKhetarpal/regression-gate#use-it-in-your-repository">setup steps on GitHub</a>.</p>
 </div></section>
 </main>
