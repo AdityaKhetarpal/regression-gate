@@ -11,5 +11,8 @@ function choose(n) {
   void lane.offsetWidth;
   lane.classList.add("run");
   lane.classList.toggle("go", b.dataset.pass === "1");
+  // on a short screen, move down just enough to show the result
+  const below = document.querySelector(".panel:not([hidden]) .verdict").getBoundingClientRect().bottom + 20 - innerHeight;
+  if (below > 0) scrollBy(0, below);
 }
 tabs.forEach((b) => b.addEventListener("click", () => choose(b.dataset.n)));
