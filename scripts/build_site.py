@@ -61,7 +61,8 @@ def example(d: dict, replies: dict) -> str:
 
 
 def bar(label: str, ok: int, n: int, cls: str) -> str:
-    return f'<div class="score {cls}"><span>{label}</span><div class="track"><div class="fill" style="width:{100 * ok / n:.1f}%"></div></div><b>{ok} of {n}</b></div>'
+    line = f'<i style="left:{100 * (BEST["correct"] - ALLOWED) / n:.1f}%"></i>'
+    return f'<div class="score {cls}"><span>{label}</span><div class="track"><div class="fill" style="width:{100 * ok / n:.1f}%"></div>{line}</div><b>{ok} of {n}</b></div>'
 
 
 def panel(p: dict, new: dict, d: dict, first: bool) -> str:
@@ -69,10 +70,11 @@ def panel(p: dict, new: dict, d: dict, first: bool) -> str:
     lost, n = BEST["correct"] - new["correct"], new["total"]
     change = f"The assistant got {abs(lost)} {'fewer' if lost > 0 else 'more'} step{'' if abs(lost) == 1 else 's'} right." if lost else "The score did not change."
     if lost > 0:
-        change += f" The limit is {ALLOWED}."
+        change += f" It may lose up to {ALLOWED}."
     return f"""<div class="panel wrap" data-n="{p['n']}"{'' if first else ' hidden'}>
 <div><p class="verdict {cls}">{word}</p><p>{escape(p['plain'])}</p><h3>{change}</h3>
 {bar('Before', BEST['correct'], n, '')}{bar('After', new['correct'], n, cls)}
+<p class="small">The line marks {BEST["correct"] - ALLOWED}, the lowest score that is allowed.</p>
 <p class="more"><a href="{REPO}/pull/{p['n']}">See this edit and its full results on GitHub</a></p></div>
 {example(d, REPLIES[p['n']])}</div>"""
 
