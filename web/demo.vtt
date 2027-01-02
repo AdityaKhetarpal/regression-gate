@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.403
+Here's a small edit to an AI agent's instructions.
+
+00:00:04.503 --> 00:00:07.877
+One sentence, reworded. It means the same thing.
+
+00:00:07.977 --> 00:00:09.716
+Most people would approve it.
+
+00:00:10.316 --> 00:00:12.688
+But does the agent still do its job?
+
+00:00:13.388 --> 00:00:16.759
+Regression Gate checks, before the edit goes in.
+
+00:00:17.459 --> 00:00:22.539
+It replays 48 solved bank requests, and stops at every decision.
+
+00:00:22.739 --> 00:00:28.047
+Take this one. A customer wants to block the card ending 5817.
+
+00:00:28.197 --> 00:00:31.006
+The right next step is to look up the card.
+
+00:00:31.156 --> 00:00:36.026
+But after the edit, the agent used those four digits as the card's ID.
+
+00:00:36.626 --> 00:00:42.729
+That's one wrong decision. Code marks all 210, with no AI judge.
+
+00:00:42.929 --> 00:00:48.710
+Before the edit, 183 were right. After it, 178.
+
+00:00:48.910 --> 00:00:51.931
+The limit is 4. This edit lost 5.
+
+00:00:52.531 --> 00:00:54.042
+So the check fails.
+
+00:00:54.192 --> 00:00:56.867
+And the report shows exactly what broke.
+
+00:00:57.567 --> 00:00:59.660
+Then we tried 4 more edits.
+
+00:00:59.710 --> 00:01:04.505
+A shorter prompt lost 59. A smaller model lost 27.
+
+00:01:04.555 --> 00:01:07.066
+Asking it to be quick lost only 1.
+
+00:01:07.116 --> 00:01:10.626
+And deleting every tool description? It gained 2.
+
+00:01:11.226 --> 00:01:14.745
+You can't guess which edit is safe. You have to test it.
+
+00:01:15.345 --> 00:01:22.586
+It runs on free GitHub machines, with no API key. A full replay takes about 10 minutes.
+
+00:01:23.186 --> 00:01:26.753
+Regression Gate. Test every edit, before it ships.

@@ -16,3 +16,14 @@ function choose(n) {
   if (below > 0) scrollBy(0, below);
 }
 tabs.forEach((b) => b.addEventListener("click", () => choose(b.dataset.n)));
+
+// The demo opens over the page. Without JavaScript the link opens the video file.
+const demo = document.getElementById("demo"), video = demo.querySelector("video");
+document.getElementById("watch").addEventListener("click", (e) => {
+  e.preventDefault();
+  demo.showModal();
+  video.play().catch(() => {});
+});
+document.getElementById("demo-x").addEventListener("click", () => demo.close());
+demo.addEventListener("click", (e) => { if (e.target === demo) demo.close(); });
+demo.addEventListener("close", () => video.pause());

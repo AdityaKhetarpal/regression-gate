@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="dark"><div class="wrap bar">
   <a class="brand" href="#main"><svg viewBox="8 14 48 42" aria-hidden="true"><path d="M11 18h9v36h-9z" fill="#fff"/><path d="M20 22h9v11h-9zM38 22h9v11h-9z" fill="#ff5a45"/><path d="M29 22h9v11h-9zM47 22h8v11h-8z" fill="#fff"/></svg>Regression Gate</a>
-  <a class="gh" href="{{REPO}}">Code on GitHub</a>
+  <nav aria-label="Links"><a class="watch" id="watch" href="demo.mp4"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg><b><span>Watch </span>demo</b></a><a class="gh" href="{{REPO}}">Code on GitHub</a></nav>
 </div></header>
 <main id="main">
 <div class="dark">
@@ -49,7 +49,11 @@
   <p>To use the gate on your own AI assistant, follow the <a href="{{REPO}}#use-it-in-your-repository">setup steps on GitHub</a>.</p>
 </div></section>
 </main>
-<footer class="dark"><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>.</p></div></footer>
+<footer class="dark"><div class="wrap"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. <a href="{{REPO}}">Code on GitHub</a></p></div></footer>
+<dialog id="demo" class="dark" aria-labelledby="demo-h">
+  <div class="dbar"><h2 id="demo-h">Regression Gate in 90 seconds</h2><button type="button" id="demo-x">Close</button></div>
+  <video controls playsinline preload="none" poster="demo.jpg" width="1920" height="1080"><source src="demo.mp4" type="video/mp4"><track kind="captions" src="demo.vtt" srclang="en" label="English"></video>
+</dialog>
 <script src="app.js" defer></script>
 </body>
 </html>

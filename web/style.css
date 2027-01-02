@@ -28,6 +28,16 @@ p { margin: 0 0 14px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 750; font-size: 21px; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; }
 .gh { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 17px; }
+.bar nav { display: flex; align-items: center; gap: 24px; }
+.watch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: #fff; color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+.watch:hover { background: #d5def3; }
+.watch svg { width: 12px; } .watch b { font-weight: inherit; } .watch b::first-letter { text-transform: uppercase; }
+#demo { width: min(1200px, calc(100vw - 32px), calc((100dvh - 110px) * 16 / 9)); max-width: none; padding: 0; border: 0; overflow: hidden; }
+#demo::backdrop { background: rgb(8 14 34 / .86); }
+#demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.dbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 8px 8px 18px; }
+.dbar h2 { font-size: 30px; margin: 0; }
+.dbar button { flex: none; font: inherit; font-size: 17px; font-weight: 700; min-height: 44px; padding: 0 18px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
 .hero { padding-top: clamp(20px, 2.6vw, 36px); }
 .hero p { font-size: 21px; margin: 18px 0 0; max-width: 44em; text-wrap: pretty; }
 
@@ -100,8 +110,9 @@ footer { padding: 40px 0 48px; } footer p { margin: 0; }
 @media (max-width: 600px) {
   body { font-size: 18px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
+  .gh { display: none; } .watch { padding-inline: 14px; }
   .post { width: 18px; } .arm { left: calc(50% + 18px); width: 40%; height: 26px; }
   .tag { right: calc(50% + 12px); max-width: none; width: calc(50% - 28px); padding: 8px 12px; font-size: 17px; } .go .tag { left: calc(50% + 30px); width: calc(50% - 46px); }
   .score { grid-template-columns: 3.4em minmax(0, 1fr) 5.8em; gap: 10px; }
 }
-@media (max-width: 400px) { .bar { column-gap: 8px; } .brand { font-size: 19px; gap: 8px; } .brand svg { width: 28px; } }
+@media (max-width: 400px) { .bar { column-gap: 8px; } .watch { padding-inline: 12px; } .watch span { display: none; } .brand { font-size: 19px; gap: 8px; } .brand svg { width: 28px; } }
